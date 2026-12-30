@@ -1,0 +1,312 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Apex — Brand Portfolio Template</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Big Shoulders Display + Libre Franklin -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Big Shoulders Display"', 'Impact', '"Arial Narrow"', 'sans-serif'],
+            sans: ['"Libre Franklin"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            asphalt: '#11100E',
+            bone: '#E7E0D4',
+            rust: '#C2332B',
+            bronze: '#C5A36A',
+            chrome: '#B9BDC2',
+            line: '#3a362f',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --asphalt: #11100E;
+      --bone: #E7E0D4;
+      --rust: #C2332B;
+      --bronze: #C5A36A;
+      --chrome: #B9BDC2;
+      --line: #3a362f;
+    }
+    body {
+      background-color: var(--asphalt);
+      color: var(--bone);
+    }
+  </style>
+</head>
+<body class="bg-asphalt text-bone font-sans antialiased overflow-x-hidden selection:bg-rust selection:text-bone">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-bone text-asphalt px-5 py-2.5 rounded-sm text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Copied to clipboard!
+  </div>
+
+  <!-- Sticky Navigation -->
+  <nav class="sticky top-0 z-40 w-full bg-asphalt/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1180px] mx-auto px-4 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <a href="#hero" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-bone border-b-[3px] border-rust">Home</a>
+      <a href="#marks" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Marks</a>
+      <a href="#palette" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Palette</a>
+      <a href="#type" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Typography</a>
+      <a href="#web" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Web &amp; App</a>
+      <a href="#social" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Social</a>
+      <a href="#docs" class="flex-none min-h-[44px] grid place-items-center px-3 font-display font-black text-lg tracking-wider uppercase text-chrome hover:text-bone border-b-[3px] border-transparent transition">Letterhead</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="min-h-[78vh] grid place-items-center text-center px-5 py-16 relative overflow-hidden">
+    <div class="max-w-3xl mx-auto">
+      <!-- Generic Inline SVG Brand Emblem styled with Asphalt / Bone / Rust / Chrome -->
+      <div class="mb-6 w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-sm bg-asphalt border border-line flex items-center justify-center shadow-2xl">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-32 sm:h-32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brand Emblem">
+          <polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#B9BDC2" stroke-width="4" fill="#11100E" />
+          <polygon points="50,24 72,66 28,66" fill="#C2332B" />
+          <circle cx="50" cy="54" r="6" fill="#E7E0D4" />
+        </svg>
+      </div>
+
+      <h1 class="font-display font-black uppercase text-6xl sm:text-8xl md:text-9xl leading-[0.88] tracking-[0.005em] text-bone">
+        Studio
+        <span class="block text-rust">Apex</span>
+      </h1>
+      <p class="max-w-[34rem] mt-5 mx-auto text-chrome text-base leading-relaxed">
+        A standalone brand identity template using the Asphalt, Bone, Rust, Bronze, and Chrome system. Replace the name, SVG mark, and copy to make it yours.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-2">
+        <button onclick="downloadSVG()" class="inline-flex items-center min-h-[44px] px-4 py-2 border-[1.5px] border-bronze text-bone font-semibold text-sm rounded-[2px] hover:bg-bronze hover:text-asphalt transition cursor-pointer">
+          Download SVG Mark
+        </button>
+        <a href="#palette" class="inline-flex items-center min-h-[44px] px-4 py-2 bg-bronze text-asphalt font-semibold text-sm rounded-[2px] hover:brightness-110 transition">
+          Explore System
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1180px] mx-auto px-5">
+
+    <!-- Section 1: Logo Marks / Lockups -->
+    <section id="marks" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">The Emblem</h2>
+        <p class="text-chrome mb-4 max-w-[30rem]">
+          Consistent mark placement across bone, asphalt, rust, and bronze surfaces. Always maintain clear space equal to the inner emblem height.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="downloadSVG()" class="inline-flex items-center min-h-[44px] px-4 py-2 border-[1.5px] border-bronze text-bone text-sm font-semibold rounded-[2px] hover:bg-bronze hover:text-asphalt transition cursor-pointer">
+            Export SVG
+          </button>
+        </div>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-2 gap-3">
+        <div class="aspect-square bg-bone grid place-items-center p-8">
+          <svg viewBox="0 0 100 100" class="w-[72%] h-[72%]"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="5" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+        </div>
+        <div class="aspect-square bg-asphalt border border-line grid place-items-center p-8">
+          <svg viewBox="0 0 100 100" class="w-[72%] h-[72%]"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#B9BDC2" stroke-width="5" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+        </div>
+        <div class="aspect-square bg-rust grid place-items-center p-8">
+          <svg viewBox="0 0 100 100" class="w-[72%] h-[72%]"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#E7E0D4" stroke-width="5" fill="none"/><polygon points="50,24 72,66 28,66" fill="#E7E0D4"/></svg>
+        </div>
+        <div class="aspect-square bg-bronze grid place-items-center p-8">
+          <svg viewBox="0 0 100 100" class="w-[72%] h-[72%]"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="5" fill="none"/><polygon points="50,24 72,66 28,66" fill="#11100E"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Color Palette -->
+    <section id="palette" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">Five Colors</h2>
+        <p class="text-chrome max-w-[30rem]">
+          Asphalt and bone carry the page. Rust is reserved for big display type and accent shapes, never small text. Bronze and chrome handle emphasis. Tap a swatch to copy its hex.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-5 border border-line min-h-[340px]">
+        <button onclick="copyHex('#11100E', 'Asphalt')" class="bg-[#11100E] text-[#E7E0D4] p-4 px-3 flex flex-col justify-end text-left hover:opacity-90 transition cursor-pointer min-h-[84px]">
+          <b class="font-display font-black uppercase text-[1.4rem] leading-none">Asphalt</b>
+          <small class="text-xs opacity-85 mt-1">#11100E</small>
+        </button>
+        <button onclick="copyHex('#E7E0D4', 'Bone')" class="bg-[#E7E0D4] text-[#11100E] p-4 px-3 flex flex-col justify-end text-left hover:opacity-90 transition cursor-pointer min-h-[84px]">
+          <b class="font-display font-black uppercase text-[1.4rem] leading-none">Bone</b>
+          <small class="text-xs opacity-85 mt-1">#E7E0D4</small>
+        </button>
+        <button onclick="copyHex('#C2332B', 'Rust')" class="bg-[#C2332B] text-[#E7E0D4] p-4 px-3 flex flex-col justify-end text-left hover:opacity-90 transition cursor-pointer min-h-[84px]">
+          <b class="font-display font-black uppercase text-[1.4rem] leading-none">Rust</b>
+          <small class="text-xs opacity-85 mt-1">#C2332B</small>
+        </button>
+        <button onclick="copyHex('#C5A36A', 'Bronze')" class="bg-[#C5A36A] text-[#11100E] p-4 px-3 flex flex-col justify-end text-left hover:opacity-90 transition cursor-pointer min-h-[84px]">
+          <b class="font-display font-black uppercase text-[1.4rem] leading-none">Bronze</b>
+          <small class="text-xs opacity-85 mt-1">#C5A36A</small>
+        </button>
+        <button onclick="copyHex('#B9BDC2', 'Chrome')" class="bg-[#B9BDC2] text-[#11100E] p-4 px-3 flex flex-col justify-end text-left hover:opacity-90 transition cursor-pointer min-h-[84px]">
+          <b class="font-display font-black uppercase text-[1.4rem] leading-none">Chrome</b>
+          <small class="text-xs opacity-85 mt-1">#B9BDC2</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Typography -->
+    <section id="type" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">Two Typefaces</h2>
+        <p class="text-chrome max-w-[30rem]">
+          Big Shoulders Display for anything that shouts: headlines, banners, the wordmark. Libre Franklin for everything that has to be read. Both are free on Google Fonts.
+        </p>
+      </div>
+      <div class="lg:col-span-7 space-y-4">
+        <div class="border border-line p-6">
+          <div class="font-display font-black uppercase text-4xl sm:text-6xl leading-[0.92] text-bone">
+            Tools. Theory.<br />Field reports. Maps.
+          </div>
+          <p class="mt-3 text-chrome max-w-[34rem]">Big Shoulders Display, 900. Condensed, industrial, set in capitals.</p>
+          <p class="mt-2 text-bone max-w-[34rem]">Libre Franklin, 400 and 600, for paragraphs, captions and buttons. Sentence case, plain verbs, short lines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Browser Tab & Home Screen -->
+    <section id="web" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">Web &amp; App Icons</h2>
+        <p class="text-chrome max-w-[30rem]">
+          Preview how the mark scales inside a browser tab favicon on bone and on a mobile home screen with standard circle and squircle crops.
+        </p>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Browser Frame Mockup -->
+        <div class="bg-[#d9d4ca] rounded-[10px] overflow-hidden text-[#222] shadow-[0_0_0_1px_#3a362f]">
+          <div class="flex items-end gap-[2px] bg-[#c4bfb4] px-2.5 pt-2">
+            <div class="flex items-center gap-2 bg-[#f4f1ea] px-3 py-1.5 rounded-t-[8px] text-xs font-semibold">
+              <span class="w-4 h-4 rounded-[2px] bg-bone inline-flex items-center justify-center border border-line/20">
+                <span class="w-2 h-2 bg-rust rotate-45 block"></span>
+              </span>
+              Studio Apex
+            </div>
+            <div class="px-3 py-1.5 text-xs text-[#555]">New tab</div>
+          </div>
+          <div class="bg-[#f4f1ea] px-3 py-2 flex items-center gap-2 text-xs">
+            <span class="text-[#555]">&#8592; &#8594;</span>
+            <div class="flex-1 bg-white rounded-full px-3 py-1 text-[#222]">studioapex.example</div>
+          </div>
+          <div class="h-[120px] bg-asphalt grid place-items-center text-bone font-display font-black text-2xl uppercase tracking-wider">
+            Studio <span class="text-rust ml-1.5">Apex</span>
+          </div>
+        </div>
+
+        <!-- App Icon Masks -->
+        <div class="flex gap-4 justify-center mt-4">
+          <div class="text-center">
+            <div class="w-[76px] h-[76px] rounded-[22%] bg-bone border border-line flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 100 100" class="w-12 h-12"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="6" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+            </div>
+            <span class="text-xs text-chrome mt-2 block">Squircle</span>
+          </div>
+          <div class="text-center">
+            <div class="w-[76px] h-[76px] rounded-full bg-bone border border-line flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 100 100" class="w-12 h-12"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="6" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+            </div>
+            <span class="text-xs text-chrome mt-2 block">Circle</span>
+          </div>
+          <div class="text-center">
+            <div class="w-[76px] h-[76px] rounded-[28%] bg-asphalt border border-line flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 100 100" class="w-12 h-12"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#B9BDC2" stroke-width="6" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+            </div>
+            <span class="text-xs text-chrome mt-2 block">Dark</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Social Banners -->
+    <section id="social" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">Social Banners</h2>
+        <p class="text-chrome max-w-[30rem]">
+          A 3:1 profile header preview showing avatar overlap and a 16:9 video banner with the dashed center safe area.
+        </p>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Profile Card Mockup -->
+        <div class="border border-line bg-black text-[#eee]">
+          <div class="aspect-[3/1] bg-asphalt flex items-center justify-center border-b border-line/50">
+            <span class="font-display font-black uppercase text-3xl sm:text-5xl tracking-wider text-bone">Studio <span class="text-rust">Apex</span></span>
+          </div>
+          <div class="px-4 pb-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-bone border-4 border-black -mt-8 sm:-mt-10 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-10 h-10"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="6" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+            </div>
+            <div class="mt-2 font-semibold text-base text-bone">Studio Apex</div>
+            <small class="block text-xs text-[#999]">@studioapex</small>
+          </div>
+        </div>
+
+        <!-- Video Safe Zone -->
+        <div class="relative aspect-video border border-line bg-asphalt flex items-center justify-center">
+          <div class="w-[60.4%] h-[29.4%] border-[1.5px] border-dashed border-white/50 flex items-center justify-center relative pointer-events-none">
+            <em class="not-italic absolute bottom-full left-0 text-[11px] text-white/80 bg-black/60 px-1.5">Visible on every screen</em>
+            <span class="font-display font-black uppercase text-2xl sm:text-4xl text-bone">Channel Title</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Letterhead / Document Preview -->
+    <section id="docs" class="py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center border-t border-line">
+      <div class="lg:col-span-5">
+        <h2 class="font-display font-black uppercase text-4xl sm:text-5xl leading-[0.95] mb-3 text-bone">Letterhead</h2>
+        <p class="text-chrome max-w-[30rem]">
+          Clean print-ready document hierarchy on a white sheet, featuring the condensed display header, rust accent word, bronze rule, and bone-tinted table headers.
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="bg-white text-asphalt max-w-[430px] mx-auto p-6 sm:p-7 shadow-[0_10px_34px_rgba(0,0,0,0.6)] aspect-[8.5/11] overflow-hidden relative font-sans text-[0.68rem] leading-relaxed">
+          <div class="flex items-start justify-between border-b-2 border-[#7A5A22] pb-2.5">
+            <div>
+              <h4 class="font-display font-black uppercase text-[1.9rem] leading-none m-0">Studio <span class="block text-rust">Apex</span></h4>
+              <div class="text-[#6b665c] mt-1 text-[0.75rem]">hello@studioapex.example</div>
+            </div>
+            <svg viewBox="0 0 100 100" class="w-10 h-10"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" stroke="#11100E" stroke-width="6" fill="none"/><polygon points="50,24 72,66 28,66" fill="#C2332B"/></svg>
+          </div>
+          <h5 class="font-display font-black uppercase text-[0.95rem] mt-4 mb-2 pb-1 border-b-2 border-[#7A5A22]">Project Brief</h5>
+          <table class="w-full border-collapse">
+            <tr><td class="border border-chrome bg-bone font-bold p-1.5 w-[26%]">Client</td><td class="border border-chrome p-1.5">Acme Corp</td></tr>
+            <tr><td class="border border-chrome bg-bone font-bold p-1.5">Date</td><td class="border border-chrome p-1.5">December 30, 2026</td></tr>
+            <tr><td class="border border-chrome bg-bone font-bold p-1.5">Deliverable</td><td class="border border-chrome p-1.5">Brand Identity System</td></tr>
+          </table>
+          <div class="mt-4 border border-chrome border-t-[3px] border-t-[#7A5A22] bg-[#f6f2ea] p-2.5 font-mono text-[0.62rem]">
+            This template provides a flexible layout for proposals, briefs, and official brand correspondence.
+          </div>
+          <div class="absolute inset-x-0 bottom-0 h-[70px] bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-line py-12 px-5 text-center text-sm text-chrome">
+    Generic Brand Portfolio Template — Standalone HTML file using the Asphalt, Bone, Rust, Bronze &amp; Chrome palette.
+  </footer>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList
